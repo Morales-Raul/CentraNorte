@@ -1,0 +1,41 @@
+USE Northwind;
+GO
+
+SELECT 
+    O.OrderID,
+    O.CustomerID,
+    O.EmployeeID,
+    CONVERT(VARCHAR(10), O.OrderDate, 103) AS OrderDate,
+    O.ShipCountry,
+    C.CompanyName,
+    C.ContactName
+FROM Orders O
+INNER JOIN Customers C
+    ON O.CustomerID = C.CustomerID
+WHERE O.EmployeeID IN (6, 9);
+
+SELECT 
+    O.OrderID,
+    O.CustomerID,
+    O.EmployeeID,
+    CONVERT(VARCHAR(10), O.OrderDate, 103) AS OrderDate,
+    O.ShipCountry,
+    C.CompanyName,
+    C.ContactName
+FROM Orders O
+INNER JOIN Customers C
+    ON O.CustomerID = C.CustomerID
+WHERE O.EmployeeID BETWEEN 1 AND 4;
+
+SELECT 
+    O.OrderID,
+    O.CustomerID,
+    O.EmployeeID,
+    CONVERT(VARCHAR(10), O.OrderDate, 103) AS OrderDate,
+    O.ShipCountry,
+    C.CompanyName,
+    C.ContactName
+FROM Orders O
+INNER JOIN Customers C
+    ON O.CustomerID = C.CustomerID
+WHERE CONVERT(DATE, O.OrderDate) = '1998-02-02';

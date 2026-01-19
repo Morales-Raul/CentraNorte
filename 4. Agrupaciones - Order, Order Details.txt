@@ -1,0 +1,9 @@
+USE Northwind;
+GO
+SELECT 
+    O.CustomerID,
+    SUM(OD.UnitPrice * OD.Quantity * (1 - OD.Discount)) AS Suma
+FROM Orders O
+INNER JOIN [Order Details] OD
+    ON O.OrderID = OD.OrderID
+GROUP BY O.CustomerID;

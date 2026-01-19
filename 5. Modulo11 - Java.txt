@@ -1,0 +1,51 @@
+// Lenguaje utilizado: Java
+
+
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Ingrese un número: ");
+        String ingreso = sc.nextLine();
+
+        try {
+            Long.parseLong(ingreso);
+        } catch (NumberFormatException e) {
+            System.out.println("La cadena ingresada no es un número");
+            return;
+        }
+
+        int x = ingreso.length();
+        int factor = 2;
+        int total = 0;
+
+        while (x > 0) {
+            x--;
+            int numero = Character.getNumericValue(ingreso.charAt(x));
+            total += numero * factor;
+
+            if (factor == 7) {
+                factor = 2;
+            } else {
+                factor++;
+            }
+        }
+
+        int modulo = total % 11;
+        int validador = 11 - modulo;
+
+        if (validador == 11) {
+            validador = 0;
+        } else if (validador == 10) {
+            validador = 1;
+        }
+
+        System.out.println("Dígito de control: " + validador);
+
+        sc.close();
+    }
+}

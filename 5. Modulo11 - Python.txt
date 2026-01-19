@@ -1,0 +1,36 @@
+#USO DE PYTHON
+
+
+# Solicitamos un numero a validar
+ingreso = input("Ingrese un número: ")
+
+# Validamos que sea numérico
+try:
+    int(ingreso)
+except ValueError:
+    print("La cadena ingresada no es un número")
+    exit()
+
+x = len(ingreso)
+factor = 2
+total = 0
+
+while x > 0:
+    x -= 1
+    numero = int(ingreso[x])
+    total += numero * factor
+
+    if factor == 7:
+        factor = 2
+    else:
+        factor += 1
+
+modulo = total % 11
+validador = 11 - modulo
+
+if validador == 11:
+    validador = 0
+elif validador == 10:
+    validador = 1
+
+print("Digito de control:", validador)

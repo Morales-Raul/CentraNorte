@@ -1,0 +1,35 @@
+USE Northwind;
+GO
+
+DROP PROCEDURE IF EXISTS sp_ResumenVentasCliente;
+GO
+
+CREATE PROCEDURE sp_ResumenVentasCliente
+    @CustomerID NCHAR(5) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT 
+        C.CustomerID,
+        C.CompanyName,
+        C.Address,
+        SUM(OD.UnitPrice * OD.Quantity * (1 - OD.Discount)) AS Suma,
+        COUNT(DISTINCT O.OrderID) AS [Num. Orders],
+        GETDATE() AS [Fecha Consulta]
+    FROM Orders O
+    INNER JOIN [Order Details] OD
+        ON O.OrderID = OD.OrderID
+    INNER JOIN Customers C
+        ON O.CustomerID = C.CustomerID
+    WHERE (@CustomerID IS NULL OR C.CustomerID = @CustomerID)
+    GROUP BY 
+        C.CustomerID,
+        C.CompanyName,
+        C.Address;
+END;
+GO
+
+---------------------------------------------------------------
+
+EXEC sp_ResumenVentasCliente 'BOLID';

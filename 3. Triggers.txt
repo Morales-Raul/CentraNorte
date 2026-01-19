@@ -1,0 +1,44 @@
+USE PUBS;
+GO
+
+CREATE TRIGGER trg_InsertSuppliersToShippers
+ON Suppliers
+AFTER INSERT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET IDENTITY_INSERT Shippers ON;
+
+    INSERT INTO Shippers
+    (
+        ShipperID,
+        CompanyName,
+        ContactName,
+        ContactTitle,
+        Address,
+        City,
+        Region,
+        PostalCode,
+        Country,
+        Phone,
+        Fax,
+        HomePage
+    )
+    SELECT
+        SupplierID,
+        CompanyName,
+        ContactName,
+        ContactTitle,
+        Address,
+        City,
+        Region,
+        PostalCode,
+        Country,
+        Phone,
+        Fax,
+        HomePage
+    FROM inserted;
+
+    SET IDENTITY_INSERT Shippers OFF;
+END;
+GO

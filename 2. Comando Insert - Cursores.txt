@@ -1,0 +1,53 @@
+use Northwind;
+go
+
+DECLARE @TablaOrders TABLE (
+    OrderID INT,
+    CustomerID NCHAR(5),
+    OrderDate DATETIME,
+    ShipAddress NVARCHAR(60),
+    ShipCity NVARCHAR(15)
+);
+
+DECLARE @CustID NCHAR(5);
+DECLARE @Odate DATETIME;
+DECLARE @SAddress NVARCHAR(60);
+DECLARE @SCity NVARCHAR(15);
+DECLARE @Consecutivo INT = 10;
+DECLARE @Contador INT = 0;
+
+PRINT 'Iniciando proceso...';
+PRINT 'Filtrando pedidos de VICTE';
+
+
+DECLARE curPedidos CURSOR FOR
+SELECT CustomerID, OrderDate, ShipAddress, ShipCity
+FROM Orders
+WHERE CustomerID = 'VICTE';
+
+OPEN curPedidos;
+FETCH NEXT FROM curPedidos INTO @CustID, @Odate, @SAddress, @SCity;
+
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    INSERT INTO @TablaOrders 
+    VALUES (@Consecutivo, @CustID, @Odate, @SAddress, @SCity);
+    
+    PRINT 'Insertado: OrderID=' + CAST(@Consecutivo AS VARCHAR) + 
+          ', Cliente=' + @CustID + 
+          ', Fecha=' + CONVERT(VARCHAR, @Odate, 103);
+    
+    SET @Consecutivo = @Consecutivo + 5;
+    SET @Contador = @Contador + 1;
+    
+    FETCH NEXT FROM curPedidos INTO @CustID, @Odate, @SAddress, @SCity;
+END;
+
+CLOSE curPedidos;
+DEALLOCATE curPedidos;
+
+PRINT 'Total de registros insertados: ' + CAST(@Contador AS VARCHAR);
+PRINT 'Último OrderID generado: ' + CAST((@Consecutivo - 5) AS VARCHAR);
+
+
+SELECT * FROM @TablaOrders ORDER BY OrderID;

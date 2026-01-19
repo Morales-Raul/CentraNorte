@@ -1,0 +1,13 @@
+Use northwind;
+SELECT 
+    O.OrderID,
+    O.CustomerID,
+    O.EmployeeID,
+    CONVERT(VARCHAR(10), O.OrderDate, 103) AS OrderDate,
+    O.ShipCountry,
+    C.CompanyName,
+    C.ContactName
+FROM Orders O
+INNER JOIN Customers C
+    ON O.CustomerID = C.CustomerID
+WHERE O.EmployeeID IN (6, 9);
